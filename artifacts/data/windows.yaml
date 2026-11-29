@@ -3530,7 +3530,7 @@ sources:
     paths:
     - '%%environ_systemroot%%\System32\winevt\Logs\Microsoft-Windows-PowerShell%4Admin.evtx'
     - '%%environ_systemroot%%\System32\winevt\Logs\Microsoft-Windows-PowerShell%4Operational.evtx'
-    - '%%environ_systemroot%%\System32\winevt\Logs\PowerShellCore Operational.evtx'
+    - '%%environ_systemroot%%\System32\winevt\Logs\PowerShellCore%4Operational.evtx'
     - '%%environ_systemroot%%\System32\winevt\Logs\Windows PowerShell.evtx'
     separator: '\'
 supported_os: [Windows]
