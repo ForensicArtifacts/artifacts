@@ -1,0 +1,73 @@
+# Microsoft Configuration Manager (SCCM) artifacts.
+---
+name: WindowsSCCMClientLogFile
+doc: |
+  Microsoft Configuration Manager client log files.
+
+  Includes current and rolled-over logs in the default client log directory,
+  and task sequence logs in the smstslog subdirectory after client installation.
+  Custom installation directories are not covered.
+sources:
+- type: FILE
+  attributes:
+    paths:
+    - '%%environ_systemroot%%\CCM\Logs\*.log'
+    - '%%environ_systemroot%%\CCM\Logs\*.lo_'
+    - '%%environ_systemroot%%\CCM\Logs\smstslog\smsts.log'
+    - '%%environ_systemroot%%\CCM\Logs\smstslog\smsts.lo_'
+    separator: '\'
+supported_os: [Windows]
+urls:
+- 'https://learn.microsoft.com/en-us/intune/configmgr/core/plan-design/hierarchy/about-log-files'
+- 'https://learn.microsoft.com/en-us/intune/configmgr/core/plan-design/hierarchy/log-files'
+---
+name: WindowsSCCMConsoleLogFile
+doc: |
+  Microsoft Configuration Manager console log files.
+
+  Includes current and rolled-over logs in the default console log directory.
+  Custom installation directories are not covered.
+sources:
+- type: FILE
+  attributes:
+    paths:
+    - '%%environ_programfilesx86%%\Microsoft Endpoint Manager\AdminConsole\AdminUILog\*.log'
+    - '%%environ_programfilesx86%%\Microsoft Endpoint Manager\AdminConsole\AdminUILog\*.lo_'
+    separator: '\'
+supported_os: [Windows]
+urls:
+- 'https://learn.microsoft.com/en-us/intune/configmgr/core/plan-design/hierarchy/about-log-files'
+---
+name: WindowsSCCMManagementPointLogFile
+doc: |
+  Microsoft Configuration Manager management point log files.
+
+  Includes current and rolled-over logs in the default management point log
+  directory. Custom installation directories are not covered.
+sources:
+- type: FILE
+  attributes:
+    paths:
+    - '%%environ_systemdrive%%\SMS_CCM\Logs\*.log'
+    - '%%environ_systemdrive%%\SMS_CCM\Logs\*.lo_'
+    separator: '\'
+supported_os: [Windows]
+urls:
+- 'https://learn.microsoft.com/en-us/intune/configmgr/core/plan-design/hierarchy/about-log-files'
+---
+name: WindowsSCCMServerLogFile
+doc: |
+  Microsoft Configuration Manager site server log files.
+
+  Includes current and rolled-over logs in the default site server log
+  directory. Custom installation directories are not covered.
+sources:
+- type: FILE
+  attributes:
+    paths:
+    - '%%environ_programfiles%%\Microsoft Configuration Manager\Logs\*.log'
+    - '%%environ_programfiles%%\Microsoft Configuration Manager\Logs\*.lo_'
+    separator: '\'
+supported_os: [Windows]
+urls:
+- 'https://learn.microsoft.com/en-us/intune/configmgr/core/plan-design/hierarchy/about-log-files'
