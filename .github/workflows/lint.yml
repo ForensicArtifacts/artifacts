@@ -77,7 +77,7 @@ jobs:
       with:
         persist-credentials: false
     - name: Install rumdl
-      run: cargo install --locked typos-cli
+      run: cargo install --locked typos-cli --version 1.53.0
     - name: Check for typos
       run: |
         typos
@@ -99,7 +99,7 @@ jobs:
         cache-dependency-path: 'tox.ini'
     - name: Install tox
       run: |
-        python -m pip install tox
+        python -m pip install tox==4.68.4
     - name: Run linter
       run: |
         tox -e yamllint
