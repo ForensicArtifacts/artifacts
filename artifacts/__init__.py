@@ -1,3 +1,3 @@
 """ForensicArtifacts.com Artifact Repository."""
 
-__version__ = "20261030"
+__version__ = "20261213"
