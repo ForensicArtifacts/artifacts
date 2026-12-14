@@ -3270,6 +3270,16 @@ sources:
 supported_os: [Windows]
 urls: ['https://artifacts-kb.readthedocs.io/en/latest/sources/windows/JumpLists.html']
 ---
+name: WindowsUserEnvironmentRegistryKeys
+doc: Registry keys containing persistent and volatile per-user environment variables.
+sources:
+- type: REGISTRY_KEY
+  attributes:
+    keys:
+    - 'HKEY_USERS\%%users.sid%%\Environment'
+    - 'HKEY_USERS\%%users.sid%%\Volatile Environment'
+supported_os: [Windows]
+---
 name: WindowsUserJumpLists
 doc: Windows user Jump Lists.
 sources:
@@ -3334,7 +3344,17 @@ supported_os: [Windows]
 urls: ['https://artifacts-kb.readthedocs.io/en/latest/sources/windows/RegistryFiles.html']
 ---
 name: WindowsUserShellFolders
-doc: The Shell Folders information for Windows users.
+doc: Shell folder and environment Registry keys for Windows users.
+sources:
+- type: ARTIFACT_GROUP
+  attributes:
+    names:
+    - 'WindowsUserShellFolderRegistryKeys'
+    - 'WindowsUserEnvironmentRegistryKeys'
+supported_os: [Windows]
+---
+name: WindowsUserShellFolderRegistryKeys
+doc: Explorer Registry keys containing per-user shell folder paths.
 sources:
 - type: REGISTRY_KEY
   attributes:
@@ -3342,8 +3362,6 @@ sources:
     - 'HKEY_USERS\%%users.sid%%\Software\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders'
     - 'HKEY_USERS\%%users.sid%%\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders'
     - 'HKEY_USERS\%%users.sid%%\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders\New'
-    - 'HKEY_USERS\%%users.sid%%\Environment'
-    - 'HKEY_USERS\%%users.sid%%\Volatile Environment'
 supported_os: [Windows]
 ---
 name: WindowsWebCacheStorageQuotaDatabaseFile
