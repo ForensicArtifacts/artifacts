@@ -70,6 +70,23 @@ sources:
 supported_os: [Darwin, Linux, Windows]
 urls: ['https://docs.anthropic.com/en/docs/claude-code/overview']
 ---
+name: ContinueData
+doc: Continue (continue.dev) AI coding agent configuration, prompts, rules, MCP servers, and chat session histories.
+sources:
+- type: FILE
+  attributes:
+    paths:
+    - '%%users.userprofile%%\.continue\**'
+    separator: '\'
+  supported_os: [Windows]
+- type: FILE
+  attributes:
+    paths:
+    - '%%users.homedir%%/.continue/**'
+  supported_os: [Darwin, Linux]
+supported_os: [Darwin, Linux, Windows]
+urls: ['https://docs.continue.dev/reference']
+---
 name: CursorIDEData
 doc: Cursor IDE agent chat databases, transcripts, settings, and MCP configuration files.
 sources:
@@ -103,6 +120,33 @@ sources:
   supported_os: [Linux]
 supported_os: [Darwin, Linux, Windows]
 urls: ['https://docs.cursor.com/']
+---
+name: GooseData
+doc: Goose (Block) open-source AI agent configuration, secrets, logs, and session databases.
+sources:
+- type: FILE
+  attributes:
+    paths:
+    - '%%users.appdata%%\Block\goose\**'
+    - '%%users.localappdata%%\Block\goose\**'
+    - '%%users.userprofile%%\.config\goose\**'
+    separator: '\'
+  supported_os: [Windows]
+- type: FILE
+  attributes:
+    paths:
+    - '%%users.homedir%%/Library/Application Support/goose/**'
+    - '%%users.homedir%%/.config/goose/**'
+  supported_os: [Darwin]
+- type: FILE
+  attributes:
+    paths:
+    - '%%users.homedir%%/.local/share/goose/**'
+    - '%%users.homedir%%/.local/share/Block/goose/**'
+    - '%%users.homedir%%/.config/goose/**'
+  supported_os: [Linux]
+supported_os: [Darwin, Linux, Windows]
+urls: ['https://block.github.io/goose/docs/guides/config-files/']
 ---
 name: KiroData
 doc: Kiro AI IDE and CLI global MCP configuration, steering rules, skills, and VS Code-layout storage.
@@ -153,6 +197,48 @@ sources:
   supported_os: [Darwin, Linux]
 supported_os: [Darwin, Linux, Windows]
 urls: ['https://github.com/openai/codex']
+---
+name: OpenClawData
+doc: OpenClaw AI agent session transcripts, configuration, encrypted credentials, and legacy naming directories.
+sources:
+- type: FILE
+  attributes:
+    paths:
+    - '%%users.userprofile%%\.openclaw\**'
+    - '%%users.userprofile%%\.clawdbot\**'
+    - '%%users.userprofile%%\.moltbot\**'
+    - '%%users.userprofile%%\.moldbot\**'
+    separator: '\'
+  supported_os: [Windows]
+- type: FILE
+  attributes:
+    paths:
+    - '%%users.homedir%%/.openclaw/**'
+    - '%%users.homedir%%/.clawdbot/**'
+    - '%%users.homedir%%/.moltbot/**'
+    - '%%users.homedir%%/.moldbot/**'
+  supported_os: [Darwin, Linux]
+supported_os: [Darwin, Linux, Windows]
+---
+name: OpenCodeData
+doc: OpenCode session database (including WAL/SHM sidecars), logs, state, configuration, and credentials.
+sources:
+- type: FILE
+  attributes:
+    paths:
+    - '%%users.userprofile%%\.local\share\opencode\**'
+    - '%%users.userprofile%%\.config\opencode\**'
+    - '%%users.userprofile%%\.local\state\opencode\**'
+    separator: '\'
+  supported_os: [Windows]
+- type: FILE
+  attributes:
+    paths:
+    - '%%users.homedir%%/.local/share/opencode/**'
+    - '%%users.homedir%%/.config/opencode/**'
+    - '%%users.homedir%%/.local/state/opencode/**'
+  supported_os: [Darwin, Linux]
+supported_os: [Darwin, Linux, Windows]
 ---
 name: WindsurfData
 doc: Windsurf AI IDE Codeium MCP configuration, Cascade stores, rules, and VS Code-layout storage.
