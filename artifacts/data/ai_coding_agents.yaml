@@ -1,0 +1,228 @@
+# AI coding agent harness artifacts.
+---
+name: AiderConfigurationAndHistory
+doc: Aider CLI user configuration, model metadata, and fallback chat/input/LLM history files.
+sources:
+- type: FILE
+  attributes:
+    paths:
+    - '%%users.userprofile%%\.aider.conf.yml'
+    - '%%users.userprofile%%\.aider.model.settings.yml'
+    - '%%users.userprofile%%\.aider.model.metadata.json'
+    - '%%users.userprofile%%\.aider.chat.history.md'
+    - '%%users.userprofile%%\.aider.input.history'
+    - '%%users.userprofile%%\.aider.llm.history'
+    - '%%users.userprofile%%\.aiderignore'
+    - '%%users.userprofile%%\.aider\**'
+    separator: '\'
+  supported_os: [Windows]
+- type: FILE
+  attributes:
+    paths:
+    - '%%users.homedir%%/.aider.conf.yml'
+    - '%%users.homedir%%/.aider.model.settings.yml'
+    - '%%users.homedir%%/.aider.model.metadata.json'
+    - '%%users.homedir%%/.aider.chat.history.md'
+    - '%%users.homedir%%/.aider.input.history'
+    - '%%users.homedir%%/.aider.llm.history'
+    - '%%users.homedir%%/.aiderignore'
+    - '%%users.homedir%%/.aider/**'
+  supported_os: [Darwin, Linux]
+supported_os: [Darwin, Linux, Windows]
+urls: ['https://aider.chat/docs/config/aider_conf.html']
+---
+name: AmpCLIData
+doc: Amp (Sourcegraph) CLI user configuration, local share data, and local thread metadata.
+sources:
+- type: FILE
+  attributes:
+    paths:
+    - '%%users.userprofile%%\.config\amp\**'
+    - '%%users.userprofile%%\.local\share\amp\**'
+    - '%%users.localappdata%%\amp\**'
+    separator: '\'
+  supported_os: [Windows]
+- type: FILE
+  attributes:
+    paths:
+    - '%%users.homedir%%/.config/amp/**'
+    - '%%users.homedir%%/.local/share/amp/**'
+  supported_os: [Darwin, Linux]
+supported_os: [Darwin, Linux, Windows]
+urls: ['https://ampcode.com/manual']
+---
+name: ClaudeCodeData
+doc: Anthropic Claude Code CLI session logs, history, settings, and MCP configuration files.
+sources:
+- type: FILE
+  attributes:
+    paths:
+    - '%%users.userprofile%%\.claude\**'
+    - '%%users.userprofile%%\.claude.json'
+    separator: '\'
+  supported_os: [Windows]
+- type: FILE
+  attributes:
+    paths:
+    - '%%users.homedir%%/.claude/**'
+    - '%%users.homedir%%/.claude.json'
+  supported_os: [Darwin, Linux]
+supported_os: [Darwin, Linux, Windows]
+urls: ['https://docs.anthropic.com/en/docs/claude-code/overview']
+---
+name: CursorIDEData
+doc: Cursor IDE agent chat databases, transcripts, settings, and MCP configuration files.
+sources:
+- type: FILE
+  attributes:
+    paths:
+    - '%%users.userprofile%%\.cursor\**'
+    - '%%users.appdata%%\Cursor\User\globalStorage\**'
+    - '%%users.appdata%%\Cursor\User\workspaceStorage\**'
+    - '%%users.appdata%%\Cursor\User\settings.json'
+    - '%%users.appdata%%\Cursor\logs\**'
+    separator: '\'
+  supported_os: [Windows]
+- type: FILE
+  attributes:
+    paths:
+    - '%%users.homedir%%/.cursor/**'
+    - '%%users.homedir%%/Library/Application Support/Cursor/User/globalStorage/**'
+    - '%%users.homedir%%/Library/Application Support/Cursor/User/workspaceStorage/**'
+    - '%%users.homedir%%/Library/Application Support/Cursor/User/settings.json'
+    - '%%users.homedir%%/Library/Application Support/Cursor/logs/**'
+  supported_os: [Darwin]
+- type: FILE
+  attributes:
+    paths:
+    - '%%users.homedir%%/.cursor/**'
+    - '%%users.homedir%%/.config/Cursor/User/globalStorage/**'
+    - '%%users.homedir%%/.config/Cursor/User/workspaceStorage/**'
+    - '%%users.homedir%%/.config/Cursor/User/settings.json'
+    - '%%users.homedir%%/.config/Cursor/logs/**'
+  supported_os: [Linux]
+supported_os: [Darwin, Linux, Windows]
+urls: ['https://docs.cursor.com/']
+---
+name: KiroData
+doc: Kiro AI IDE and CLI global MCP configuration, steering rules, skills, and VS Code-layout storage.
+sources:
+- type: FILE
+  attributes:
+    paths:
+    - '%%users.userprofile%%\.kiro\**'
+    - '%%users.appdata%%\Kiro\User\settings.json'
+    - '%%users.appdata%%\Kiro\User\keybindings.json'
+    - '%%users.appdata%%\Kiro\User\globalStorage\**'
+    - '%%users.appdata%%\Kiro\User\workspaceStorage\**'
+    - '%%users.appdata%%\Kiro\User\History\**'
+    - '%%users.appdata%%\Kiro\logs\**'
+    separator: '\'
+  supported_os: [Windows]
+- type: FILE
+  attributes:
+    paths:
+    - '%%users.homedir%%/.kiro/**'
+    - '%%users.homedir%%/Library/Application Support/Kiro/User/settings.json'
+    - '%%users.homedir%%/Library/Application Support/Kiro/User/globalStorage/**'
+    - '%%users.homedir%%/Library/Application Support/Kiro/User/workspaceStorage/**'
+    - '%%users.homedir%%/Library/Application Support/Kiro/logs/**'
+    - '%%users.homedir%%/Library/Logs/Kiro/**'
+  supported_os: [Darwin]
+- type: FILE
+  attributes:
+    paths:
+    - '%%users.homedir%%/.kiro/**'
+  supported_os: [Linux]
+supported_os: [Darwin, Linux, Windows]
+urls: ['https://kiro.dev/docs/mcp/configuration/']
+---
+name: OpenAICodexData
+doc: OpenAI Codex CLI configuration, history, session rollouts, and SQLite state databases.
+sources:
+- type: FILE
+  attributes:
+    paths:
+    - '%%users.userprofile%%\.codex\**'
+    separator: '\'
+  supported_os: [Windows]
+- type: FILE
+  attributes:
+    paths:
+    - '%%users.homedir%%/.codex/**'
+  supported_os: [Darwin, Linux]
+supported_os: [Darwin, Linux, Windows]
+urls: ['https://github.com/openai/codex']
+---
+name: WindsurfData
+doc: Windsurf AI IDE Codeium MCP configuration, Cascade stores, rules, and VS Code-layout storage.
+sources:
+- type: FILE
+  attributes:
+    paths:
+    - '%%users.userprofile%%\.codeium\windsurf\**'
+    - '%%users.appdata%%\Windsurf\User\settings.json'
+    - '%%users.appdata%%\Windsurf\User\keybindings.json'
+    - '%%users.appdata%%\Windsurf\User\globalStorage\**'
+    - '%%users.appdata%%\Windsurf\User\workspaceStorage\**'
+    - '%%users.appdata%%\Windsurf\User\History\**'
+    - '%%users.appdata%%\Windsurf\logs\**'
+    separator: '\'
+  supported_os: [Windows]
+- type: FILE
+  attributes:
+    paths:
+    - '%%users.homedir%%/.codeium/windsurf/**'
+    - '%%users.homedir%%/Library/Application Support/Windsurf/User/settings.json'
+    - '%%users.homedir%%/Library/Application Support/Windsurf/User/globalStorage/**'
+    - '%%users.homedir%%/Library/Application Support/Windsurf/User/workspaceStorage/**'
+    - '%%users.homedir%%/Library/Application Support/Windsurf/logs/**'
+  supported_os: [Darwin]
+- type: FILE
+  attributes:
+    paths:
+    - '%%users.homedir%%/.codeium/windsurf/**'
+    - '%%users.homedir%%/.config/Windsurf/User/settings.json'
+    - '%%users.homedir%%/.config/Windsurf/User/globalStorage/**'
+    - '%%users.homedir%%/.config/Windsurf/User/workspaceStorage/**'
+    - '%%users.homedir%%/.config/Windsurf/logs/**'
+  supported_os: [Linux]
+supported_os: [Darwin, Linux, Windows]
+urls: ['https://docs.windsurf.com/']
+---
+name: ZedEditorData
+doc: Zed editor configuration, AGENTS.md instructions, assistant prompts, SQLite databases, external agents, and logs.
+sources:
+- type: FILE
+  attributes:
+    paths:
+    - '%%users.appdata%%\Zed\settings*.json'
+    - '%%users.appdata%%\Zed\keymap*.json'
+    - '%%users.appdata%%\Zed\tasks.json'
+    - '%%users.appdata%%\Zed\debug.json'
+    - '%%users.appdata%%\Zed\AGENTS.md'
+    - '%%users.appdata%%\Zed\prompts\**'
+    - '%%users.localappdata%%\Zed\db\**'
+    - '%%users.localappdata%%\Zed\logs\**'
+    - '%%users.localappdata%%\Zed\external_agents\**'
+    separator: '\'
+  supported_os: [Windows]
+- type: FILE
+  attributes:
+    paths:
+    - '%%users.homedir%%/.config/zed/**'
+    - '%%users.homedir%%/Library/Application Support/Zed/db/**'
+    - '%%users.homedir%%/Library/Application Support/Zed/logs/**'
+    - '%%users.homedir%%/Library/Application Support/Zed/external_agents/**'
+    - '%%users.homedir%%/Library/Logs/Zed/**'
+  supported_os: [Darwin]
+- type: FILE
+  attributes:
+    paths:
+    - '%%users.homedir%%/.config/zed/**'
+    - '%%users.homedir%%/.local/share/zed/db/**'
+    - '%%users.homedir%%/.local/share/zed/logs/**'
+    - '%%users.homedir%%/.local/share/zed/external_agents/**'
+  supported_os: [Linux]
+supported_os: [Darwin, Linux, Windows]
+urls: ['https://zed.dev/docs/configuring-zed']
