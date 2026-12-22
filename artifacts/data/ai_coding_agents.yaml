@@ -70,6 +70,34 @@ sources:
 supported_os: [Darwin, Linux, Windows]
 urls: ['https://docs.anthropic.com/en/docs/claude-code/overview']
 ---
+name: ClineData
+doc: Cline (VS Code AI coding agent) task histories, MCP settings, checkpoints, and global state.
+sources:
+- type: FILE
+  attributes:
+    paths:
+    - '%%users.appdata%%\Code\User\globalStorage\saoudrizwan.claude-dev\**'
+    - '%%users.userprofile%%\.cline\data\**'
+    - '%%users.userprofile%%\Documents\Cline\**'
+    separator: '\'
+  supported_os: [Windows]
+- type: FILE
+  attributes:
+    paths:
+    - '%%users.homedir%%/Library/Application Support/Code/User/globalStorage/saoudrizwan.claude-dev/**'
+    - '%%users.homedir%%/.cline/data/**'
+    - '%%users.homedir%%/Documents/Cline/**'
+  supported_os: [Darwin]
+- type: FILE
+  attributes:
+    paths:
+    - '%%users.homedir%%/.config/Code/User/globalStorage/saoudrizwan.claude-dev/**'
+    - '%%users.homedir%%/.cline/data/**'
+    - '%%users.homedir%%/Documents/Cline/**'
+  supported_os: [Linux]
+supported_os: [Darwin, Linux, Windows]
+urls: ['https://github.com/cline/cline']
+---
 name: ContinueData
 doc: Continue (continue.dev) AI coding agent configuration, prompts, rules, MCP servers, and chat session histories.
 sources:
@@ -120,6 +148,57 @@ sources:
   supported_os: [Linux]
 supported_os: [Darwin, Linux, Windows]
 urls: ['https://docs.cursor.com/']
+---
+name: GeminiCLIData
+doc: Google Gemini CLI chat session logs, prompt history, checkpoints, policies, and MCP configuration.
+sources:
+- type: FILE
+  attributes:
+    paths:
+    - '%%users.userprofile%%\.gemini\**'
+    separator: '\'
+  supported_os: [Windows]
+- type: FILE
+  attributes:
+    paths:
+    - '%%users.homedir%%/.gemini/**'
+  supported_os: [Darwin, Linux]
+supported_os: [Darwin, Linux, Windows]
+urls: ['https://github.com/google-gemini/gemini-cli']
+---
+name: GitHubCopilotData
+doc: GitHub Copilot CLI and Copilot Chat (VS Code) agent sessions, prompt history, configuration, and MCP settings.
+sources:
+- type: FILE
+  attributes:
+    paths:
+    - '%%users.userprofile%%\.copilot\**'
+    - '%%users.localappdata%%\github-copilot\**'
+    - '%%users.appdata%%\Code\User\globalStorage\github.copilot-chat\**'
+    - '%%users.appdata%%\Code\User\workspaceStorage\*\chatSessions\**'
+    - '%%users.appdata%%\Code\User\workspaceStorage\*\chatEditingSessions\**'
+    separator: '\'
+  supported_os: [Windows]
+- type: FILE
+  attributes:
+    paths:
+    - '%%users.homedir%%/.copilot/**'
+    - '%%users.homedir%%/.config/github-copilot/**'
+    - '%%users.homedir%%/Library/Application Support/Code/User/globalStorage/github.copilot-chat/**'
+    - '%%users.homedir%%/Library/Application Support/Code/User/workspaceStorage/*/chatSessions/**'
+    - '%%users.homedir%%/Library/Application Support/Code/User/workspaceStorage/*/chatEditingSessions/**'
+  supported_os: [Darwin]
+- type: FILE
+  attributes:
+    paths:
+    - '%%users.homedir%%/.copilot/**'
+    - '%%users.homedir%%/.config/github-copilot/**'
+    - '%%users.homedir%%/.config/Code/User/globalStorage/github.copilot-chat/**'
+    - '%%users.homedir%%/.config/Code/User/workspaceStorage/*/chatSessions/**'
+    - '%%users.homedir%%/.config/Code/User/workspaceStorage/*/chatEditingSessions/**'
+  supported_os: [Linux]
+supported_os: [Darwin, Linux, Windows]
+urls: ['https://docs.github.com/en/copilot']
 ---
 name: GooseData
 doc: Goose (Block) open-source AI agent configuration, secrets, logs, and session databases.
@@ -239,6 +318,28 @@ sources:
     - '%%users.homedir%%/.local/state/opencode/**'
   supported_os: [Darwin, Linux]
 supported_os: [Darwin, Linux, Windows]
+---
+name: RooCodeData
+doc: Roo Code (VS Code AI coding agent) task conversation histories, MCP settings, custom modes, and checkpoints.
+sources:
+- type: FILE
+  attributes:
+    paths:
+    - '%%users.appdata%%\Code\User\globalStorage\rooveterinaryinc.roo-cline\**'
+    separator: '\'
+  supported_os: [Windows]
+- type: FILE
+  attributes:
+    paths:
+    - '%%users.homedir%%/Library/Application Support/Code/User/globalStorage/rooveterinaryinc.roo-cline/**'
+  supported_os: [Darwin]
+- type: FILE
+  attributes:
+    paths:
+    - '%%users.homedir%%/.config/Code/User/globalStorage/rooveterinaryinc.roo-cline/**'
+  supported_os: [Linux]
+supported_os: [Darwin, Linux, Windows]
+urls: ['https://github.com/RooCodeInc/Roo-Code']
 ---
 name: WindsurfData
 doc: Windsurf AI IDE Codeium MCP configuration, Cascade stores, rules, and VS Code-layout storage.
