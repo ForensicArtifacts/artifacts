@@ -33,7 +33,7 @@ jobs:
     - name: Install tox
       run: |
         python -m pip install --upgrade pip
-        python -m pip install tox tox-gh-actions
+        python -m pip install tox==4.68.4 tox-gh-actions==3.5.1
     - name: Run tests
       env:
         PIP_CACHE_DIR: ~\AppData\Local\pip\Cache
