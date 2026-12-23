@@ -43,11 +43,17 @@ class ArtifactDefinitionsValidator:
         "%%users.userprofile%%",
     ]
 
-    def __init__(self):
-        """Initializes an artifact definitions validator."""
+    def __init__(self, check_globstar_depth=False):
+        """Initializes an artifact definitions validator.
+
+        Args:
+          check_globstar_depth (bool): True if globstars without an explicit
+              recursion depth (e.g. '**' instead of '**10') should fail.
+        """
         super().__init__()
         self._artifact_registry = registry.ArtifactDefinitionsRegistry()
         self._artifact_registry_key_paths = set()
+        self._check_globstar_depth = check_globstar_depth
 
     def _CheckGlobstarInPathSegment(
         self, filename, artifact_definition, path, path_segment
@@ -66,6 +72,14 @@ class ArtifactDefinitionsValidator:
         if not path_segment.startswith("**"):
             logging.warning(
                 f"Unuspported globstar with prefix: {path_segment:s} for path: "
+                f"{path:s} defined by artifact definition: "
+                f"{artifact_definition.name:s} in file: {filename:s}"
+            )
+            return False
+
+        if self._check_globstar_depth and len(path_segment) == 2:
+            logging.warning(
+                f"Globstar without recursion depth: {path_segment:s} for path: "
                 f"{path:s} defined by artifact definition: "
                 f"{artifact_definition.name:s} in file: {filename:s}"
             )
@@ -633,6 +647,13 @@ def Main():
         description="Validates an artifact definitions file."
     )
     args_parser.add_argument(
+        "--check-globstar-depth",
+        dest="check_globstar_depth",
+        action="store_true",
+        default=False,
+        help="fail validation when a globstar omits an explicit recursion depth",
+    )
+    args_parser.add_argument(
         "definitions",
         nargs="?",
         action="store",
@@ -656,7 +677,9 @@ def Main():
         print("")
         return 1
 
-    validator = ArtifactDefinitionsValidator()
+    validator = ArtifactDefinitionsValidator(
+        check_globstar_depth=options.check_globstar_depth
+    )
 
     result = False
 
