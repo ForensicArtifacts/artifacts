@@ -50,20 +50,21 @@ class ArtifactDefinitionsValidatorTest(test_lib.BaseTestCase):
         )
         test_validator = validator.ArtifactDefinitionsValidator()
         with tempfile.TemporaryDirectory() as tmp_dir:
-            def check_seg(name, seg):
+
+            def _CheckSeg(name, seg):
                 p = os.path.join(tmp_dir, f"{name}.yaml")
                 with open(p, "w", encoding="utf-8") as fh:
                     fh.write(base_yaml.format(name=name, seg=seg))
                 return test_validator.CheckFile(p)
 
             with self.assertLogs(level="WARNING") as logs:
-                self.assertTrue(check_seg("TestBareGlobstar", "**"))
+                self.assertTrue(_CheckSeg("TestBareGlobstar", "**"))
             self.assertTrue(
                 any("Globstar without recursion depth" in m for m in logs.output)
             )
-            self.assertFalse(check_seg("TestZeroGlobstar", "**0"))
-            self.assertFalse(check_seg("TestOneGlobstar", "**1"))
-            self.assertTrue(check_seg("TestTenGlobstar", "**10"))
+            self.assertFalse(_CheckSeg("TestZeroGlobstar", "**0"))
+            self.assertFalse(_CheckSeg("TestOneGlobstar", "**1"))
+            self.assertTrue(_CheckSeg("TestTenGlobstar", "**10"))
 
 
 if __name__ == "__main__":
