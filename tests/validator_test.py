@@ -3,6 +3,7 @@
 
 import glob
 import os
+import tempfile
 import unittest
 
 from artifacts import errors
@@ -35,6 +36,35 @@ class ArtifactDefinitionsValidatorTest(test_lib.BaseTestCase):
 
     # TODO: add tests that deliberately provide invalid definitions to see
     # if the validator works correctly.
+
+    def testCheckGlobstarDepth(self):
+        """Tests globstar depth warnings and invalid **0/**1 rejection."""
+        base_yaml = (
+            "name: {name}\n"
+            "doc: Test fixture.\n"
+            "sources:\n"
+            "- type: FILE\n"
+            "  attributes:\n"
+            "    paths: ['/tmp/example/{seg}']\n"
+            "supported_os: [Linux]\n"
+        )
+        test_validator = validator.ArtifactDefinitionsValidator()
+        with tempfile.TemporaryDirectory() as tmp_dir:
+
+            def _CheckSeg(name, seg):
+                p = os.path.join(tmp_dir, f"{name}.yaml")
+                with open(p, "w", encoding="utf-8") as fh:
+                    fh.write(base_yaml.format(name=name, seg=seg))
+                return test_validator.CheckFile(p)
+
+            with self.assertLogs(level="WARNING") as logs:
+                self.assertTrue(_CheckSeg("TestBareGlobstar", "**"))
+            self.assertTrue(
+                any("Globstar without recursion depth" in m for m in logs.output)
+            )
+            self.assertFalse(_CheckSeg("TestZeroGlobstar", "**0"))
+            self.assertFalse(_CheckSeg("TestOneGlobstar", "**1"))
+            self.assertTrue(_CheckSeg("TestTenGlobstar", "**10"))
 
 
 if __name__ == "__main__":

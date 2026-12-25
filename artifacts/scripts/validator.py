@@ -71,6 +71,13 @@ class ArtifactDefinitionsValidator:
             )
             return False
 
+        if len(path_segment) == 2:
+            logging.warning(
+                f"Globstar without recursion depth: {path_segment:s} for path: "
+                f"{path:s} defined by artifact definition: "
+                f"{artifact_definition.name:s} in file: {filename:s}"
+            )
+
         if len(path_segment) > 2:
             try:
                 recursion_depth = int(path_segment[2:], 10)
@@ -82,7 +89,7 @@ class ArtifactDefinitionsValidator:
                 )
                 return False
 
-            if recursion_depth <= 0 or recursion_depth > 10:
+            if recursion_depth <= 1 or recursion_depth > 10:
                 logging.warning(
                     f"Globstar with unsupported recursion depth: {path_segment:s} for "
                     f"path: {path:s} defined by artifact definition: "
