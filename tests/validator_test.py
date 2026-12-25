@@ -38,35 +38,32 @@ class ArtifactDefinitionsValidatorTest(test_lib.BaseTestCase):
     # if the validator works correctly.
 
     def testCheckGlobstarDepth(self):
-        """Tests optional validation of globstars missing a recursion depth."""
-        bare_yaml = (
-            "name: TestBareGlobstar\n"
+        """Tests globstar depth warnings and invalid **0/**1 rejection."""
+        base_yaml = (
+            "name: {name}\n"
             "doc: Test fixture.\n"
             "sources:\n"
             "- type: FILE\n"
             "  attributes:\n"
-            "    paths: ['/tmp/example/**']\n"
+            "    paths: ['/tmp/example/{seg}']\n"
             "supported_os: [Linux]\n"
         )
-        bounded_yaml = bare_yaml.replace(
-            "TestBareGlobstar", "TestBoundedGlobstar"
-        ).replace("/**", "/**10")
+        test_validator = validator.ArtifactDefinitionsValidator()
         with tempfile.TemporaryDirectory() as tmp_dir:
-            bare_path = os.path.join(tmp_dir, "bare.yaml")
-            bounded_path = os.path.join(tmp_dir, "bounded.yaml")
-            with open(bare_path, "w", encoding="utf-8") as fh:
-                fh.write(bare_yaml)
-            with open(bounded_path, "w", encoding="utf-8") as fh:
-                fh.write(bounded_yaml)
+            def check_seg(name, seg):
+                p = os.path.join(tmp_dir, f"{name}.yaml")
+                with open(p, "w", encoding="utf-8") as fh:
+                    fh.write(base_yaml.format(name=name, seg=seg))
+                return test_validator.CheckFile(p)
 
-            default_validator = validator.ArtifactDefinitionsValidator()
-            self.assertTrue(default_validator.CheckFile(bare_path))
-
-            strict_validator = validator.ArtifactDefinitionsValidator(
-                check_globstar_depth=True
+            with self.assertLogs(level="WARNING") as logs:
+                self.assertTrue(check_seg("TestBareGlobstar", "**"))
+            self.assertTrue(
+                any("Globstar without recursion depth" in m for m in logs.output)
             )
-            self.assertFalse(strict_validator.CheckFile(bare_path))
-            self.assertTrue(strict_validator.CheckFile(bounded_path))
+            self.assertFalse(check_seg("TestZeroGlobstar", "**0"))
+            self.assertFalse(check_seg("TestOneGlobstar", "**1"))
+            self.assertTrue(check_seg("TestTenGlobstar", "**10"))
 
 
 if __name__ == "__main__":
