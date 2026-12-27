@@ -239,13 +239,16 @@ class ArtifactDefinitionsValidator:
         the corresponding database must be defined as well, and so must the same
         side file of every other database with the same name.
 
+        Other database formats, such as Berkeley DB, can use "-journal" as well,
+        hence that suffix only results in a warning.
+
         Args:
           filename (str): name of the artifacts definition file.
           artifact_definition (ArtifactDefinition): artifact definition.
           source (SourceType): source definition.
 
         Returns:
-          bool: True if the paths are consistent.
+          bool: True if the "-shm" and "-wal" paths are consistent.
         """
         result = True
 
@@ -263,7 +266,8 @@ class ArtifactDefinitionsValidator:
                             f"artifact definition: {artifact_definition.name:s} in "
                             f"file: {filename:s}"
                         )
-                        result = False
+                        if suffix != "-journal":
+                            result = False
 
         for path in source.paths:
             database_name = path.split(source.separator)[-1]
@@ -274,7 +278,8 @@ class ArtifactDefinitionsValidator:
                         f"artifact definition: {artifact_definition.name:s} in file: "
                         f"{filename:s}"
                     )
-                    result = False
+                    if suffix != "-journal":
+                        result = False
 
         return result
 

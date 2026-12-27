@@ -57,11 +57,12 @@ class ArtifactDefinitionsValidatorTest(test_lib.BaseTestCase):
         )
         self.assertTrue(result)
 
-        # Side file missing for a second database with the same name.
-        for name, suffix in (
-            ("Cookies", "-journal"),
-            ("cookies.sqlite", "-wal"),
-            ("entities.db", "-shm"),
+        # Side file missing for a second database with the same name, "-journal"
+        # only results in a warning.
+        for name, suffix, expected_result in (
+            ("Cookies", "-journal", True),
+            ("cookies.sqlite", "-wal", False),
+            ("entities.db", "-shm", False),
         ):
             paths = [f"C:\\a\\{name}", f"C:\\a\\{name}{suffix}", f"C:\\b\\{name}"]
             source = source_type.FileSourceType(paths=paths, separator="\\")
@@ -69,15 +70,19 @@ class ArtifactDefinitionsValidatorTest(test_lib.BaseTestCase):
                 result = validator_object._CheckSQLiteSideFilePaths(
                     "test.yaml", artifact_definition, source
                 )
-            self.assertFalse(result)
+            self.assertEqual(result, expected_result)
 
         # Side file without a database.
-        source = source_type.FileSourceType(paths=["/a/entities.db-wal"])
-        with self.assertLogs(level="WARNING"):
-            result = validator_object._CheckSQLiteSideFilePaths(
-                "test.yaml", artifact_definition, source
-            )
-        self.assertFalse(result)
+        for path, expected_result in (
+            ("/a/entities.db-journal", True),
+            ("/a/entities.db-wal", False),
+        ):
+            source = source_type.FileSourceType(paths=[path])
+            with self.assertLogs(level="WARNING"):
+                result = validator_object._CheckSQLiteSideFilePaths(
+                    "test.yaml", artifact_definition, source
+                )
+            self.assertEqual(result, expected_result)
 
     # TODO: add tests that deliberately provide invalid definitions to see
     # if the validator works correctly.
