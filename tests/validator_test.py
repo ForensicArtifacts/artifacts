@@ -5,7 +5,9 @@ import glob
 import os
 import unittest
 
+from artifacts import artifact
 from artifacts import errors
+from artifacts import source_type
 from artifacts.scripts import validator
 
 from tests import test_lib
@@ -32,6 +34,50 @@ class ArtifactDefinitionsValidatorTest(test_lib.BaseTestCase):
                     f"{undefined_artifacts:s}"
                 )
             )
+
+    def testCheckSQLiteSideFilePaths(self):
+        """Tests the _CheckSQLiteSideFilePaths function."""
+        # pylint: disable=protected-access
+        validator_object = validator.ArtifactDefinitionsValidator()
+        artifact_definition = artifact.ArtifactDefinition("Test")
+
+        # Databases with and without an extension, with all side files defined.
+        paths = [
+            "/a/Cookies",
+            "/a/Cookies-journal",
+            "/a/cookies.sqlite",
+            "/a/cookies.sqlite-wal",
+            "/a/entities.db",
+            "/b/Cookies",
+            "/b/Cookies-journal",
+        ]
+        source = source_type.FileSourceType(paths=paths)
+        result = validator_object._CheckSQLiteSideFilePaths(
+            "test.yaml", artifact_definition, source
+        )
+        self.assertTrue(result)
+
+        # Side file missing for a second database with the same name.
+        for name, suffix in (
+            ("Cookies", "-journal"),
+            ("cookies.sqlite", "-wal"),
+            ("entities.db", "-shm"),
+        ):
+            paths = [f"C:\\a\\{name}", f"C:\\a\\{name}{suffix}", f"C:\\b\\{name}"]
+            source = source_type.FileSourceType(paths=paths, separator="\\")
+            with self.assertLogs(level="WARNING"):
+                result = validator_object._CheckSQLiteSideFilePaths(
+                    "test.yaml", artifact_definition, source
+                )
+            self.assertFalse(result)
+
+        # Side file without a database.
+        source = source_type.FileSourceType(paths=["/a/entities.db-wal"])
+        with self.assertLogs(level="WARNING"):
+            result = validator_object._CheckSQLiteSideFilePaths(
+                "test.yaml", artifact_definition, source
+            )
+        self.assertFalse(result)
 
     # TODO: add tests that deliberately provide invalid definitions to see
     # if the validator works correctly.
