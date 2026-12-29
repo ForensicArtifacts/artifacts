@@ -79,6 +79,7 @@ supported_os: [Linux, Windows]
 """
         test_validator = validator.ArtifactDefinitionsValidator()
         with tempfile.TemporaryDirectory() as tmp:
+
             def _CheckSeg(name, seg):
                 p = os.path.join(tmp, f"{name}.yaml")
                 with open(p, "w", encoding="utf-8") as fh:
