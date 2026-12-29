@@ -560,9 +560,12 @@ class ArtifactDefinitionsValidator:
 
                             macos_paths.extend(source.paths)
 
-                        elif definitions.SUPPORTED_OS_WINDOWS in source.supported_os or (
-                            artifact_definition_supports_windows
-                            and not source.supported_os
+                        elif (
+                            definitions.SUPPORTED_OS_WINDOWS in source.supported_os
+                            or (
+                                artifact_definition_supports_windows
+                                and not source.supported_os
+                            )
                         ):
                             for path in source.paths:
                                 if not self._CheckWindowsPath(

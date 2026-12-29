@@ -66,7 +66,6 @@ class ArtifactDefinitionsValidatorTest(test_lib.BaseTestCase):
             self.assertFalse(_CheckSeg("TestOneGlobstar", "**1"))
             self.assertTrue(_CheckSeg("TestTenGlobstar", "**10"))
 
-
     def testCheckGlobstarDepthMultiOSLinuxSource(self):
         """Tests Linux-only FILE source under a [Linux, Windows] definition."""
         multi_yaml = """name: {name}
