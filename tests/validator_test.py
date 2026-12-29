@@ -67,5 +67,34 @@ class ArtifactDefinitionsValidatorTest(test_lib.BaseTestCase):
             self.assertTrue(_CheckSeg("TestTenGlobstar", "**10"))
 
 
+    def testCheckGlobstarDepthMultiOSLinuxSource(self):
+        """Tests Linux-only FILE source under a [Linux, Windows] definition."""
+        multi_yaml = """name: {name}
+doc: Multi-OS globstar regression test.
+sources:
+- type: FILE
+  attributes:
+    paths: [/tmp/example/{seg}]
+  supported_os: [Linux]
+supported_os: [Linux, Windows]
+"""
+        test_validator = validator.ArtifactDefinitionsValidator()
+        with tempfile.TemporaryDirectory() as tmp:
+            def _CheckSeg(name, seg):
+                p = os.path.join(tmp, f"{name}.yaml")
+                with open(p, "w", encoding="utf-8") as fh:
+                    fh.write(multi_yaml.format(name=name, seg=seg))
+                return test_validator.CheckFile(p)
+
+            with self.assertLogs(level="WARNING") as logs:
+                self.assertTrue(_CheckSeg("TestMultiBareGlobstar", "**"))
+            self.assertTrue(
+                any("Globstar without recursion depth" in m for m in logs.output)
+            )
+            self.assertFalse(_CheckSeg("TestMultiZeroGlobstar", "**0"))
+            self.assertFalse(_CheckSeg("TestMultiOneGlobstar", "**1"))
+            self.assertTrue(_CheckSeg("TestMultiTenGlobstar", "**10"))
+
+
 if __name__ == "__main__":
     unittest.main()
