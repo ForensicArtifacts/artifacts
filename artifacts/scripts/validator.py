@@ -18,21 +18,23 @@ class ArtifactDefinitionsValidator:
     """Artifact definitions validator."""
 
     _COMMAND_SHELL_METACHARS = frozenset(";|&`<>\r\n\x00")
-    _COMMAND_SHELL_INTERPRETERS = frozenset((
-        "sh",
-        "bash",
-        "dash",
-        "zsh",
-        "ash",
-        "ksh",
-        "csh",
-        "cmd",
-        "cmd.exe",
-        "powershell",
-        "powershell.exe",
-        "pwsh",
-        "pwsh.exe",
-    ))
+    _COMMAND_SHELL_INTERPRETERS = frozenset(
+        (
+            "sh",
+            "bash",
+            "dash",
+            "zsh",
+            "ash",
+            "ksh",
+            "csh",
+            "cmd",
+            "cmd.exe",
+            "powershell",
+            "powershell.exe",
+            "pwsh",
+            "pwsh.exe",
+        )
+    )
 
     LEGACY_PATH = os.path.join("artifacts", "data", "legacy.yaml")
 
