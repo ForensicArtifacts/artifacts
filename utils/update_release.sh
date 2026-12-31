@@ -1,5 +1,7 @@
 #!/bin/bash
-# Script to update the version information.
+#
+# Script that makes changes in preparation of a new release, such as updating
+# the version and documentation.
 
 VERSION=$(date -u +"%Y%m%d")
 
@@ -10,7 +12,7 @@ sed "s/__version__ = \"[0-9]*\"/__version__ = \"${VERSION}\"/" -i artifacts/__in
 sed "s/version = \"[0-9]*\"/version = \"${VERSION}\"/" -i pyproject.toml
 
 # Ensure shebangs of Python scripts are consistent.
-find . -name \*.py -exec sed '1s?^#!.*$?#!/usr/bin/env python3?' -i {} \;
+find artifacts docs tests utils run_tests.py -name '*.py' -exec sed '1s?^#!.*$?#!/usr/bin/env python3?' -i {} \;
 
 # Update the version in the dpkg configuration files.
 DPKG_DATE=$(date -R)
