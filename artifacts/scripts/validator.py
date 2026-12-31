@@ -21,6 +21,10 @@ class ArtifactDefinitionsValidator:
 
     _MACOS_PRIVATE_SUB_PATHS = ("etc", "tftpboot", "tmp", "var")
 
+    # Suffixes SQLite appends to the name of a database file, including
+    # the extension if there is one.
+    _SQLITE_SIDE_FILE_SUFFIXES = ("-journal", "-shm", "-wal")
+
     _SUPPORTED_POSIX_USERS_VARIABLES = ["%%users.homedir%%"]
 
     _SUPPORTED_WINDOWS_ENVIRONMENT_VARIABLES = [
@@ -225,6 +229,57 @@ class ArtifactDefinitionsValidator:
                 f"{artifact_definition.name:s} in file: {filename:s}"
             )
             result = False
+
+        return result
+
+    def _CheckSQLiteSideFilePaths(self, filename, artifact_definition, source):
+        """Checks if SQLite database and side file paths are consistent.
+
+        If a source defines a side file, such as "Cookies-journal", the path of
+        the corresponding database must be defined as well, and so must the same
+        side file of every other database with the same name.
+
+        Other database formats, such as Berkeley DB, can use "-journal" as well,
+        hence that suffix only results in a warning.
+
+        Args:
+          filename (str): name of the artifacts definition file.
+          artifact_definition (ArtifactDefinition): artifact definition.
+          source (SourceType): source definition.
+
+        Returns:
+          bool: True if the "-shm" and "-wal" paths are consistent.
+        """
+        result = True
+
+        suffixes_per_name = {}
+        for path in source.paths:
+            for suffix in self._SQLITE_SIDE_FILE_SUFFIXES:
+                if path.endswith(suffix):
+                    database_path = path[: -len(suffix)]
+                    database_name = database_path.split(source.separator)[-1]
+                    suffixes_per_name.setdefault(database_name, set()).add(suffix)
+
+                    if database_path not in source.paths:
+                        logging.warning(
+                            f"Missing SQLite database path: {database_path:s} in "
+                            f"artifact definition: {artifact_definition.name:s} in "
+                            f"file: {filename:s}"
+                        )
+                        if suffix != "-journal":
+                            result = False
+
+        for path in source.paths:
+            database_name = path.split(source.separator)[-1]
+            for suffix in sorted(suffixes_per_name.get(database_name, ())):
+                if f"{path:s}{suffix:s}" not in source.paths:
+                    logging.warning(
+                        f"Missing SQLite side file path: {path:s}{suffix:s} in "
+                        f"artifact definition: {artifact_definition.name:s} in file: "
+                        f"{filename:s}"
+                    )
+                    if suffix != "-journal":
+                        result = False
 
         return result
 
@@ -538,6 +593,10 @@ class ArtifactDefinitionsValidator:
                         definitions.TYPE_INDICATOR_FILE,
                         definitions.TYPE_INDICATOR_PATH,
                     ):
+                        if not self._CheckSQLiteSideFilePaths(
+                            filename, artifact_definition, source
+                        ):
+                            result = False
 
                         if definitions.SUPPORTED_OS_DARWIN in source.supported_os or (
                             artifact_definition_supports_macos
