@@ -57,14 +57,14 @@ sources:
 - type: FILE
   attributes:
     paths:
-    - '%%users.userprofile%%\.claude\**'
+    - '%%users.userprofile%%\.claude\**10'
     - '%%users.userprofile%%\.claude.json'
     separator: '\'
   supported_os: [Windows]
 - type: FILE
   attributes:
     paths:
-    - '%%users.homedir%%/.claude/**'
+    - '%%users.homedir%%/.claude/**10'
     - '%%users.homedir%%/.claude.json'
   supported_os: [Darwin, Linux]
 supported_os: [Darwin, Linux, Windows]
@@ -121,7 +121,7 @@ sources:
 - type: FILE
   attributes:
     paths:
-    - '%%users.userprofile%%\.cursor\**'
+    - '%%users.userprofile%%\.cursor\**10'
     - '%%users.appdata%%\Cursor\User\globalStorage\**'
     - '%%users.appdata%%\Cursor\User\workspaceStorage\**'
     - '%%users.appdata%%\Cursor\User\settings.json'
@@ -131,7 +131,7 @@ sources:
 - type: FILE
   attributes:
     paths:
-    - '%%users.homedir%%/.cursor/**'
+    - '%%users.homedir%%/.cursor/**10'
     - '%%users.homedir%%/Library/Application Support/Cursor/User/globalStorage/**'
     - '%%users.homedir%%/Library/Application Support/Cursor/User/workspaceStorage/**'
     - '%%users.homedir%%/Library/Application Support/Cursor/User/settings.json'
@@ -140,7 +140,7 @@ sources:
 - type: FILE
   attributes:
     paths:
-    - '%%users.homedir%%/.cursor/**'
+    - '%%users.homedir%%/.cursor/**10'
     - '%%users.homedir%%/.config/Cursor/User/globalStorage/**'
     - '%%users.homedir%%/.config/Cursor/User/workspaceStorage/**'
     - '%%users.homedir%%/.config/Cursor/User/settings.json'
@@ -155,13 +155,13 @@ sources:
 - type: FILE
   attributes:
     paths:
-    - '%%users.userprofile%%\.gemini\**'
+    - '%%users.userprofile%%\.gemini\**10'
     separator: '\'
   supported_os: [Windows]
 - type: FILE
   attributes:
     paths:
-    - '%%users.homedir%%/.gemini/**'
+    - '%%users.homedir%%/.gemini/**10'
   supported_os: [Darwin, Linux]
 supported_os: [Darwin, Linux, Windows]
 urls: ['https://github.com/google-gemini/gemini-cli']
@@ -266,13 +266,13 @@ sources:
 - type: FILE
   attributes:
     paths:
-    - '%%users.userprofile%%\.codex\**'
+    - '%%users.userprofile%%\.codex\**10'
     separator: '\'
   supported_os: [Windows]
 - type: FILE
   attributes:
     paths:
-    - '%%users.homedir%%/.codex/**'
+    - '%%users.homedir%%/.codex/**10'
   supported_os: [Darwin, Linux]
 supported_os: [Darwin, Linux, Windows]
 urls: ['https://github.com/openai/codex']
@@ -283,19 +283,19 @@ sources:
 - type: FILE
   attributes:
     paths:
-    - '%%users.userprofile%%\.openclaw\**'
-    - '%%users.userprofile%%\.clawdbot\**'
-    - '%%users.userprofile%%\.moltbot\**'
-    - '%%users.userprofile%%\.moldbot\**'
+    - '%%users.userprofile%%\.openclaw\**10'
+    - '%%users.userprofile%%\.clawdbot\**10'
+    - '%%users.userprofile%%\.moltbot\**10'
+    - '%%users.userprofile%%\.moldbot\**10'
     separator: '\'
   supported_os: [Windows]
 - type: FILE
   attributes:
     paths:
-    - '%%users.homedir%%/.openclaw/**'
-    - '%%users.homedir%%/.clawdbot/**'
-    - '%%users.homedir%%/.moltbot/**'
-    - '%%users.homedir%%/.moldbot/**'
+    - '%%users.homedir%%/.openclaw/**10'
+    - '%%users.homedir%%/.clawdbot/**10'
+    - '%%users.homedir%%/.moltbot/**10'
+    - '%%users.homedir%%/.moldbot/**10'
   supported_os: [Darwin, Linux]
 supported_os: [Darwin, Linux, Windows]
 ---
