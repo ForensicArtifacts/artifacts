@@ -332,6 +332,12 @@ common usage scenarios.
 * '/Users/*' for Mac OS
 * '/home/*' and '/root' for Linux
 
+When using globstars in `paths`, specify an explicit recursion depth `#`
+(for example `**10`). Bare `**` without a depth is deprecated and emits a
+validator warning while existing definitions are migrated. `**0` and `**1` are
+invalid (`**1` is equivalent to `*`); the current maximum supported depth is
+`10`.
+
 ### Windows environment variables
 
 Supported Windows environment variables are:
