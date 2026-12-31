@@ -17,6 +17,25 @@ from artifacts import registry
 class ArtifactDefinitionsValidator:
     """Artifact definitions validator."""
 
+    _COMMAND_SHELL_METACHARS = frozenset(";|&`<>\r\n\x00")
+    _COMMAND_SHELL_INTERPRETERS = frozenset(
+        (
+            "sh",
+            "bash",
+            "dash",
+            "zsh",
+            "ash",
+            "ksh",
+            "csh",
+            "cmd",
+            "cmd.exe",
+            "powershell",
+            "powershell.exe",
+            "pwsh",
+            "pwsh.exe",
+        )
+    )
+
     LEGACY_PATH = os.path.join("artifacts", "data", "legacy.yaml")
 
     _MACOS_PRIVATE_SUB_PATHS = ("etc", "tftpboot", "tmp", "var")
@@ -430,6 +449,108 @@ class ArtifactDefinitionsValidator:
 
         return result
 
+    def _CheckCommandSource(self, filename, artifact_definition, source):
+        """Checks a COMMAND source type definition.
+
+        Args:
+          filename (str): name of the artifacts definition file.
+          artifact_definition (ArtifactDefinition): artifact definition.
+          source (SourceType): COMMAND source definition.
+
+        Returns:
+          bool: True if the COMMAND source passed validation.
+        """
+        result = True
+        cmd = source.cmd
+        args = source.args
+        supported_os = source.supported_os or artifact_definition.supported_os
+        is_windows = definitions.SUPPORTED_OS_WINDOWS in supported_os
+
+        if not isinstance(cmd, str) or not cmd:
+            logging.warning(
+                f"Artifact definition: {artifact_definition.name:s} in file: "
+                f"{filename:s} has empty or non-string COMMAND cmd."
+            )
+            return False
+
+        if (
+            any(ch.isspace() or ch in self._COMMAND_SHELL_METACHARS for ch in cmd)
+            or "$(" in cmd
+            or "${" in cmd
+        ):
+            logging.warning(
+                f"Artifact definition: {artifact_definition.name:s} in file: "
+                f"{filename:s} contains whitespace or shell metacharacters in "
+                f"COMMAND cmd: '{cmd:s}'."
+            )
+            result = False
+
+        cmd_posix = cmd.replace("\\", "/")
+        if ".." in cmd_posix.split("/"):
+            logging.warning(
+                f"Artifact definition: {artifact_definition.name:s} in file: "
+                f"{filename:s} contains parent-directory traversal in "
+                f"COMMAND cmd: '{cmd:s}'."
+            )
+            result = False
+
+        basename = os.path.basename(cmd_posix).lower()
+        if basename in self._COMMAND_SHELL_INTERPRETERS:
+            logging.warning(
+                f"Artifact definition: {artifact_definition.name:s} in file: "
+                f"{filename:s} invokes shell interpreter in COMMAND cmd: "
+                f"'{cmd:s}'."
+            )
+            result = False
+
+        if is_windows:
+            has_drive = (
+                len(cmd) >= 3
+                and cmd[0].isalpha()
+                and cmd[1] == ":"
+                and cmd[2] in ("\\", "/")
+            )
+            if not (has_drive or cmd.startswith("%%")):
+                logging.warning(
+                    f"Artifact definition: {artifact_definition.name:s} in file: "
+                    f"{filename:s} uses unqualified Windows COMMAND cmd: "
+                    f"'{cmd:s}'."
+                )
+        elif not cmd.startswith("/"):
+            logging.warning(
+                f"Artifact definition: {artifact_definition.name:s} in file: "
+                f"{filename:s} uses non-absolute COMMAND cmd: '{cmd:s}'."
+            )
+            result = False
+
+        if not isinstance(args, list):
+            logging.warning(
+                f"Artifact definition: {artifact_definition.name:s} in file: "
+                f"{filename:s} has non-list COMMAND args."
+            )
+            return False
+
+        for arg in args:
+            if not isinstance(arg, str):
+                logging.warning(
+                    f"Artifact definition: {artifact_definition.name:s} in file: "
+                    f"{filename:s} has non-string entry in COMMAND args."
+                )
+                result = False
+            elif (
+                any(ch in self._COMMAND_SHELL_METACHARS for ch in arg)
+                or "$(" in arg
+                or "${" in arg
+            ):
+                logging.warning(
+                    f"Artifact definition: {artifact_definition.name:s} in file: "
+                    f"{filename:s} contains shell metacharacters in COMMAND "
+                    f"args: '{arg:s}'."
+                )
+                result = False
+
+        return result
+
     def _HasDuplicateRegistryKeyPaths(self, filename, artifact_definition, source):
         """Checks if Registry key paths are not already defined by other artifacts.
 
@@ -599,6 +720,12 @@ class ArtifactDefinitionsValidator:
                                 filename, artifact_definition, key_value_pair["key"]
                             ):
                                 result = False
+
+                    elif source.type_indicator == definitions.TYPE_INDICATOR_COMMAND:
+                        if not self._CheckCommandSource(
+                            filename, artifact_definition, source
+                        ):
+                            result = False
 
                 if macos_paths:
                     if not self._CheckMacOSPaths(
