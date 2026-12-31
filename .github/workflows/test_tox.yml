@@ -28,7 +28,7 @@ jobs:
         - python-version: '3.15'
           toxenv: 'py315'
     container:
-      image: ubuntu:26.04
+      image: ubuntu@sha256:6a06111c3b0a8600feadb270aec771dc239bf407b25625f93f44ab00e11f4d3c # 26.04
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
@@ -50,10 +50,18 @@ jobs:
         add-apt-repository -y ppa:gift/dev
         apt update -q
         apt install -y build-essential git pkg-config python${{ matrix.python-version }} python${{ matrix.python-version }}-dev python${{ matrix.python-version }}-venv python3-pip python3-setuptools python3-yaml tox
+    - name: Cache pip wheels
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: /root/.cache/pip
+        key: ubuntu-26.04-pip-${{ matrix.python-version }}-${{ hashFiles('pyproject.toml', 'tox.ini') }}
+        restore-keys: |
+          ubuntu-26.04-pip-${{ matrix.python-version }}-
     - name: Run tests
       env:
         CPATH: /usr/include/python${{ matrix.python-version }}
         LANG: en_US.UTF-8
+        PIP_CACHE_DIR: /root/.cache/pip
       run: |
         tox -e ${{ matrix.toxenv }},wheel
   coverage:
@@ -63,7 +71,7 @@ jobs:
       matrix:
         python-version: ['3.14']
     container:
-      image: ubuntu:26.04
+      image: ubuntu@sha256:6a06111c3b0a8600feadb270aec771dc239bf407b25625f93f44ab00e11f4d3c # 26.04
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:

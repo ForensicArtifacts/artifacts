@@ -171,7 +171,7 @@ sources:
     paths:
     - '%%environ_allusersprofile%%\Application Data\Symantec\Symantec Endpoint Protection\*\Data\Logs\*.log'
     - '%%environ_allusersprofile%%\Application Data\Symantec\Symantec Endpoint Protection\*\Data\Logs\AV\*.log'
-    - '%%environ_allusersprofile%%\Application Data\Symantec Endpoint Protection\Logs\AV\*.log'
+    - '%%environ_allusersprofile%%\Application Data\Symantec\Symantec Endpoint Protection\Logs\AV\*.log'
     - '%%environ_programdata%%\Symantec\Symantec Endpoint Protection\*\Data\Logs\*.log'
     - '%%environ_programdata%%\Symantec\Symantec Endpoint Protection\*\Data\Logs\AV\*.log'
     - '%%environ_programdata%%\Symantec\Symantec Endpoint Protection\Logs\AV\*.log'
@@ -187,9 +187,9 @@ sources:
   attributes:
     paths:
     - '%%environ_allusersprofile%%\Application Data\Symantec\Symantec Endpoint Protection\**5\*.vbn'
-    - '%%environ_allusersprofile%%\Application Data\environ_programdata%%\Symantec\Symantec Endpoint Protection\Quarantine\**'
-    - '%%environ_allusersprofile%%\Application Data\environ_programdata%%\Symantec\Symantec Endpoint Protection\*\Data\Quarantine\**'
-    - '%%environ_allusersprofile%%\Application Data\environ_programdata%%\Symantec\Symantec Endpoint Protection\*\Data\CmnClnt\ccSubSDK\**'
+    - '%%environ_allusersprofile%%\Application Data\Symantec\Symantec Endpoint Protection\Quarantine\**'
+    - '%%environ_allusersprofile%%\Application Data\Symantec\Symantec Endpoint Protection\*\Data\Quarantine\**'
+    - '%%environ_allusersprofile%%\Application Data\Symantec\Symantec Endpoint Protection\*\Data\CmnClnt\ccSubSDK\**'
     - '%%environ_programdata%%\Symantec\Symantec Endpoint Protection\**5\*.vbn'
     - '%%environ_programdata%%\Symantec\Symantec Endpoint Protection\Quarantine\**'
     - '%%environ_programdata%%\Symantec\Symantec Endpoint Protection\*\Data\Quarantine\**'

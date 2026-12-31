@@ -1241,7 +1241,7 @@ sources:
     - '%%users.localappdata%%\Mozilla\Firefox\Profiles\*\cookies.sqlite'
     - '%%users.localappdata%%\Mozilla\Firefox\Profiles\*\cookies.sqlite-wal'
     - '%%users.appdata%%\Mozilla\Firefox\Profiles\*\cookies.sqlite'
-    - '%%users.localappdata%%\Mozilla\Firefox\Profiles\*\cookies.sqlite-wal'
+    - '%%users.appdata%%\Mozilla\Firefox\Profiles\*\cookies.sqlite-wal'
     separator: '\'
   supported_os: [Windows]
 supported_os: [Darwin, Linux, Windows]
@@ -1270,7 +1270,7 @@ sources:
     - '%%users.localappdata%%\Mozilla\Firefox\Profiles\*\downloads.sqlite'
     - '%%users.localappdata%%\Mozilla\Firefox\Profiles\*\downloads.sqlite-wal'
     - '%%users.appdata%%\Mozilla\Firefox\Profiles\*\downloads.sqlite'
-    - '%%users.localappdata%%\Mozilla\Firefox\Profiles\*\downloads.sqlite-wal'
+    - '%%users.appdata%%\Mozilla\Firefox\Profiles\*\downloads.sqlite-wal'
     separator: '\'
   supported_os: [Windows]
 supported_os: [Darwin, Linux, Windows]
